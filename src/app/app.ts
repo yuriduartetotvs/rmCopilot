@@ -1,12 +1,29 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { RmCopilotConfig, RmCopilotModule } from 'rm-copilot-chat';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [RmCopilotModule],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
 export class App {
-  protected readonly title = signal('rm-copilot-test');
+  /**
+   * Component init
+   *
+   * @memberof AppComponent
+   */
+  get copilotConfig(): RmCopilotConfig {
+    return {
+      baseUrl: '',
+      agentKey: '',
+      user: 'mestre',
+      context: {},
+      temperature: 0.2,
+      maxOutputTokens: 2000,
+      typeAI: '',
+      projectKey: '',
+      authToken: { access_token: '', token_type: '' }
+    };
+  }
 }
